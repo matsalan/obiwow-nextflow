@@ -1,0 +1,8 @@
+{
+  "kromosom": "syntetisk1",
+  "posisjon": 2500,
+  "ref": "T",
+  "alt": "C",
+  "genotype": "0/1",
+  "beskrivelse": "Heterozygot enkeltbasevariant plantet av data/lag_testdata.py"
+}

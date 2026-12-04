@@ -1,0 +1,18 @@
+##fileformat=VCFv4.2
+##source=data/lag_lekedata.py (synthetic, planted variants)
+##contig=<ID=chr21_region,length=150000>
+##ALT=<ID=DEL,Description="Deletion">
+##ALT=<ID=INV,Description="Inversion">
+##ALT=<ID=DUP:TANDEM,Description="Tandem duplication">
+##INFO=<ID=SVTYPE,Number=1,Type=String,Description="Type of structural variant">
+##INFO=<ID=END,Number=1,Type=Integer,Description="End position of the variant">
+##INFO=<ID=SVLEN,Number=1,Type=Integer,Description="Length of the variant">
+##INFO=<ID=REPEAT,Number=1,Type=String,Description="Repeat unit that is expanded">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE
+chr21_region	15000	sv1	G	<DEL>	.	PASS	SVTYPE=DEL;END=17000;SVLEN=-2000	GT	1/1
+chr21_region	30000	sv2	T	<INV>	.	PASS	SVTYPE=INV;END=35000;SVLEN=5000	GT	1|0
+chr21_region	77668	sv3	A	AGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGAGA	.	PASS	SVTYPE=INS;END=77668;SVLEN=80;REPEAT=GA	GT	1|0
+chr21_region	90000	sv4	T	<INV>	.	PASS	SVTYPE=INV;END=91200;SVLEN=1200	GT	1/1
+chr21_region	110000	sv5	G	<DEL>	.	PASS	SVTYPE=DEL;END=110800;SVLEN=-800	GT	0|1
+chr21_region	130000	sv6	C	<DUP:TANDEM>	.	PASS	SVTYPE=DUP;END=132500;SVLEN=2500	GT	0|1

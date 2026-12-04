@@ -1,0 +1,20 @@
+{
+  "treff": [
+    {
+      "type": "DEL",
+      "kromosom": "syntetisk1",
+      "posisjon": 2300,
+      "lengde": 600,
+      "beskrivelse": "Delesjon av 600 baser over SYN1 på det ene kromosomet"
+    },
+    {
+      "kromosom": "syntetisk1",
+      "posisjon": 2500,
+      "ref": "T",
+      "alt": "C",
+      "genotype": "0/1",
+      "beskrivelse": "Varianten fra nivå 1–3, på det andre kromosomet i SYN1"
+    }
+  ],
+  "beskrivelse": "To treff i SYN1, ett på hvert kromosom. Plantet av data/lag_testdata.py"
+}
