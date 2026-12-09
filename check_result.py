@@ -65,7 +65,7 @@ def main():
             print(f"You found both hits: {name(hits[0])} and {name(hits[1])}, one on each chromosome!")
         else:
             hit = hits[0]
-            print(f"You found the variant we planted: {hit['kromosom']}:{hit['posisjon']} {hit['ref']}>{hit['alt']}!")
+            print(f"You found the target variant: {hit['kromosom']}:{hit['posisjon']} {hit['ref']}>{hit['alt']}!")
         if level + 1 in LEVELS:
             print(
                 f"Compare your code with the main.nf the kiosk made from the cards, and go on to "
@@ -76,8 +76,8 @@ def main():
         missing = [hit for hit in hits if hit not in found]
         print(f"You found {name(found[0])}, but not {name(missing[0])}.")
     elif variants:
-        planted = "the hits" if len(hits) > 1 else "the one"
-        print(f"The pipeline found {len(variants)} variant(s), but not {planted} we planted.")
+        target = "the target variants" if len(hits) > 1 else "the target variant"
+        print(f"The pipeline found {len(variants)} variant(s), but not {target}.")
     else:
         print("The pipeline ran, but found no variants.")
     return 1
