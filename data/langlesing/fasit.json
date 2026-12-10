@@ -2,13 +2,13 @@
   "treff": [
     {
       "type": "DEL",
-      "kromosom": "syntetisk1",
+      "kromosom": "chr1",
       "posisjon": 2300,
       "lengde": 600,
       "beskrivelse": "Delesjon av 600 baser over SYN1 på det ene kromosomet"
     },
     {
-      "kromosom": "syntetisk1",
+      "kromosom": "chr1",
       "posisjon": 2500,
       "ref": "T",
       "alt": "C",
