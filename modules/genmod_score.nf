@@ -1,5 +1,5 @@
 /**
- * RANK: Ranking (Genmod). Scores each variant, so the most likely disease variants come out on top.
+ * RANK: Ranking (Genmod). Scores each variant, so the most likely disease variants get the highest score.
  * - **In:** `vcf`: VCF (annotated); `annot`: the annotation folder
  * - **Out:** `.out.vcf`: VCF (ranked)
  */

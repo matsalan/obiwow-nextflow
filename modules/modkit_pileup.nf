@@ -1,5 +1,5 @@
 /**
- * METH: Methylation (modkit). Reads where the DNA has methyl groups, which switch genes on and off. Long reads carry them.
+ * METH: Methylation (modkit). Finds where the DNA has methyl groups, which can switch genes off. Long reads carry this signal.
  * - **In:** `bam_bai`: BAM - index; `ref`: the reference
  * - **Out:** `.out.bed`: Methylation (bedMethyl)
  */

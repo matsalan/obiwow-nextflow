@@ -1,5 +1,5 @@
 /**
- * ASM: Assembly (hifiasm). Puts the reads together into whole chromosomes, one from each parent, without a reference.
+ * ASM: Assembly (hifiasm). Puts the reads together into long pieces of the genome, without a reference.
  * - **In:** `reads`: FASTQ (reads)
  * - **Out:** `.out.fasta`: Genome (assembled)
  */

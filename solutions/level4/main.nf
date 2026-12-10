@@ -62,9 +62,9 @@ workflow {
     publish:
     // OUT: VCF
     vcf = GENMOD_SCORE.out.vcf
-    // SV_VCF: Structural variants
+    // SV_VCF: Structural variant calls
     structural_variants = SNIFFLES.out.vcf
-    // BED: Methylation
+    // BED: Methylation table
     methylation = MODKIT_PILEUP.out.bed
     // FASTA: Genome
     genome = HIFIASM.out.fasta
