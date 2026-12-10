@@ -11,16 +11,16 @@ process BCFTOOLS_NORM {
     path ref
 
     output:
-    path 'normalisert.vcf.gz', emit: vcf
+    path 'normalised.vcf.gz', emit: vcf
 
     script:
     // Splits variants with several alternatives and left-aligns them against the reference.
     """
     bcftools norm \\
-        --fasta-ref ${ref}/referanse.fa \\
+        --fasta-ref ${ref}/reference.fa \\
         --multiallelics -any \\
         --output-type z \\
-        --output normalisert.vcf.gz \\
+        --output normalised.vcf.gz \\
         ${vcf}
     """
 

@@ -1,5 +1,5 @@
 whatshap phase \
-    --reference referanse/referanse.fa \
-    -o faset.vcf.gz \
-    smaa_varianter.vcf.gz \
-    sortert.bam
+    --reference reference/reference.fa \
+    -o phased.vcf.gz \
+    small_variants.vcf.gz \
+    sorted.bam

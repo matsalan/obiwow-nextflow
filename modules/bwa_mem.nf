@@ -11,16 +11,16 @@ process BWA_MEM {
     path ref
 
     output:
-    path 'justert.sam', emit: sam
+    path 'aligned.sam', emit: sam
 
     script:
-    // ref is the folder with referanse.fa and the BWA index.
+    // ref is the folder with reference.fa and the BWA index.
     """
     bwa mem \\
-        -R '@RG\\tID:prove\\tSM:prove' \\
+        -R '@RG\\tID:sample\\tSM:sample' \\
         -t ${task.cpus} \\
-        -o justert.sam \\
-        ${ref}/referanse.fa \\
+        -o aligned.sam \\
+        ${ref}/reference.fa \\
         ${reads}
     """
 

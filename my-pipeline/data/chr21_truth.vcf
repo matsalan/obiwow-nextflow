@@ -1,5 +1,5 @@
 ##fileformat=VCFv4.2
-##source=data/lag_lekedata.py (synthetic, planted variants)
+##source=simulated (variants added to a real chr21 slice)
 ##contig=<ID=chr21_region,length=150000>
 ##ALT=<ID=DEL,Description="Deletion">
 ##ALT=<ID=INV,Description="Inversion">

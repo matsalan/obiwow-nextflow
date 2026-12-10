@@ -10,17 +10,17 @@ process MOSDEPTH {
     tuple path(bam), path(bai)
 
     output:
-    path 'dekning.mosdepth.summary.txt', emit: summary
+    path 'coverage.mosdepth.summary.txt', emit: summary
 
     script:
     """
-    mosdepth --no-per-base --threads ${task.cpus} dekning ${bam}
+    mosdepth --no-per-base --threads ${task.cpus} coverage ${bam}
     """
 
     stub:
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_indeksert ${bam} ${bai}
+    bash ${params.exercise} ${params.level} ${task.process} bam_indexed ${bam} ${bai}
     """
 }

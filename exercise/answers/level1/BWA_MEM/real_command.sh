@@ -1,6 +1,6 @@
 bwa mem \
-    -R '@RG\tID:prove\tSM:prove' \
+    -R '@RG\tID:sample\tSM:sample' \
     -t 2 \
-    -o justert.sam \
-    referanse/referanse.fa \
-    prove.fastq.gz
+    -o aligned.sam \
+    reference/reference.fa \
+    sample.fastq.gz

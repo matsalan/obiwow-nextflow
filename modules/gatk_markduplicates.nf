@@ -10,13 +10,13 @@ process GATK_MARKDUPLICATES {
     path bam
 
     output:
-    path 'merket.bam', emit: bam
+    path 'marked.bam', emit: bam
 
     script:
     """
     gatk MarkDuplicates \\
         --INPUT ${bam} \\
-        --OUTPUT merket.bam \\
+        --OUTPUT marked.bam \\
         --METRICS_FILE duplikater.txt
     """
 
@@ -24,6 +24,6 @@ process GATK_MARKDUPLICATES {
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_sortert ${bam}
+    bash ${params.exercise} ${params.level} ${task.process} bam_sorted ${bam}
     """
 }

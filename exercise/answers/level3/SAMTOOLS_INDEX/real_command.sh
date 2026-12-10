@@ -1,1 +1,1 @@
-samtools index merket.bam
+samtools index marked.bam

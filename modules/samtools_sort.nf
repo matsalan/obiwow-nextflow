@@ -10,11 +10,11 @@ process SAMTOOLS_SORT {
     path aln
 
     output:
-    path 'sortert.bam', emit: bam
+    path 'sorted.bam', emit: bam
 
     script:
     """
-    samtools sort -@ ${task.cpus} -o sortert.bam ${aln}
+    samtools sort -@ ${task.cpus} -o sorted.bam ${aln}
     """
 
     stub:

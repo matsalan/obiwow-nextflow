@@ -1,7 +1,7 @@
 /*
- * Made by the card kiosk from the cards on the table.
+ * Made from the cards on the table.
  *
- * Main flow:     INN → QC → ALIGN → SORT → MARKDUP → INDEX → CALL → NORM → VEP → RANK → UT
+ * Main flow:     IN → QC → ALIGN → SORT → MARKDUP → INDEX → CALL → NORM → VEP → RANK → OUT
  */
 
 include { FASTP } from '../../modules/fastp.nf'
@@ -16,7 +16,7 @@ include { GENMOD_SCORE } from '../../modules/genmod_score.nf'
 
 workflow {
     main:
-    // INN: FASTQ
+    // IN: FASTQ
     reads = channel.fromPath(params.reads, checkIfExists: true)
     // REF: Reference genome
     ref = file(params.ref, checkIfExists: true)
@@ -53,16 +53,16 @@ workflow {
     GENMOD_SCORE(ENSEMBL_VEP.out.vcf, annot)
 
     publish:
-    // UT: VCF
+    // OUT: VCF
     vcf = GENMOD_SCORE.out.vcf
-    rapporter = FASTP.out.html
+    reports = FASTP.out.html
 }
 
 output {
     vcf {
         path 'vcf'
     }
-    rapporter {
-        path 'rapporter'
+    reports {
+        path 'reports'
     }
 }

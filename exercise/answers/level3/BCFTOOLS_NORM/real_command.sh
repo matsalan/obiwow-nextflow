@@ -1,6 +1,6 @@
 bcftools norm \
-    --fasta-ref referanse/referanse.fa \
+    --fasta-ref reference/reference.fa \
     --multiallelics -any \
     --output-type z \
-    --output normalisert.vcf.gz \
-    varianter.vcf.gz
+    --output normalised.vcf.gz \
+    variants.vcf.gz

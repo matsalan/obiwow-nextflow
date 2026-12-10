@@ -21,6 +21,6 @@ process SAMTOOLS_INDEX {
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_sortert,bam_merket ${bam}
+    bash ${params.exercise} ${params.level} ${task.process} bam_sorted,bam_marked ${bam}
     """
 }

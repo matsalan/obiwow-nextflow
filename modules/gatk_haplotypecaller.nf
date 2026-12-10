@@ -12,23 +12,23 @@ process GATK_HAPLOTYPECALLER {
     path targets
 
     output:
-    path 'varianter.vcf.gz', emit: vcf
+    path 'variants.vcf.gz', emit: vcf
 
     script:
-    // ref is the folder with referanse.fa, .fai and .dict. --intervals looks up
+    // ref is the folder with reference.fa, .fai and .dict. --intervals looks up
     // the target regions directly, and so needs the index (.bai).
     """
     gatk HaplotypeCaller \\
-        --reference ${ref}/referanse.fa \\
+        --reference ${ref}/reference.fa \\
         --input ${bam} \\
         --intervals ${targets} \\
-        --output varianter.vcf.gz
+        --output variants.vcf.gz
     """
 
     stub:
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_indeksert ${bam} ${bai}
+    bash ${params.exercise} ${params.level} ${task.process} bam_indexed ${bam} ${bai}
     """
 }

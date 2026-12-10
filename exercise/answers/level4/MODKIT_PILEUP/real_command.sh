@@ -1,7 +1,7 @@
 modkit pileup \
-    sortert.bam \
-    metylering.bed \
-    --reference referanse/referanse.fa \
+    sorted.bam \
+    methylation.bed \
+    --reference reference/reference.fa \
     --modified-bases 5mC \
     --cpg \
     --combine-strands \

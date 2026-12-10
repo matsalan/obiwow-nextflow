@@ -20,26 +20,26 @@ workflow {
 
     publish:
     vcf = channel.empty()
-    strukturvarianter = channel.empty()
-    metylering = channel.empty()
-    genom = channel.empty()
-    dekning = channel.empty()
+    structural_variants = channel.empty()
+    methylation = channel.empty()
+    genome = channel.empty()
+    coverage = channel.empty()
 }
 
 output {
     vcf {
         path 'vcf'
     }
-    strukturvarianter {
-        path 'strukturvarianter'
+    structural_variants {
+        path 'structural_variants'
     }
-    metylering {
-        path 'metylering'
+    methylation {
+        path 'methylation'
     }
-    genom {
-        path 'genom'
+    genome {
+        path 'genome'
     }
-    dekning {
-        path 'dekning'
+    coverage {
+        path 'coverage'
     }
 }

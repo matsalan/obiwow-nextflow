@@ -1,2 +1,2 @@
-printf 'F1\tprove\t0\t0\t1\t2\n' > familie.ped
-genmod score --score_config annotering/rangering.ini --family_file familie.ped annotert.vcf.gz | bgzip > rangert.vcf.gz
+printf 'F1\tsample\t0\t0\t1\t2\n' > family.ped
+genmod score --score_config annotation/rank_model.ini --family_file family.ped annotated.vcf.gz | bgzip > ranked.vcf.gz

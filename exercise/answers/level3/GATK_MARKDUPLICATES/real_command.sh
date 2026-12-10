@@ -1,4 +1,4 @@
 gatk MarkDuplicates \
-    --INPUT sortert.bam \
-    --OUTPUT merket.bam \
+    --INPUT sorted.bam \
+    --OUTPUT marked.bam \
     --METRICS_FILE duplikater.txt

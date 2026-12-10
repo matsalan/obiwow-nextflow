@@ -11,7 +11,7 @@ process CLAIR3 {
     path ref
 
     output:
-    path 'smaa_varianter.vcf.gz', emit: vcf
+    path 'small_variants.vcf.gz', emit: vcf
 
     script:
     // Clair3 calls python3 and its helper tools from PATH. Without Docker they live
@@ -21,20 +21,20 @@ process CLAIR3 {
     export PATH="\$clair3_bin:\$PATH"
     run_clair3.sh \\
         --bam_fn=${bam} \\
-        --ref_fn=${ref}/referanse.fa \\
+        --ref_fn=${ref}/reference.fa \\
         --threads=${task.cpus} \\
         --platform=ont \\
         --model_path="\$clair3_bin/models/r1041_e82_400bps_sup_v520" \\
         --include_all_ctgs \\
-        --sample_name=prove \\
+        --sample_name=sample \\
         --output="\$PWD/clair3"
-    cp clair3/merge_output.vcf.gz smaa_varianter.vcf.gz
+    cp clair3/merge_output.vcf.gz small_variants.vcf.gz
     """
 
     stub:
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_indeksert ${bam} ${bai}
+    bash ${params.exercise} ${params.level} ${task.process} bam_indexed ${bam} ${bai}
     """
 }

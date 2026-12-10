@@ -12,23 +12,23 @@ process ENSEMBL_VEP {
     path annot
 
     output:
-    path 'annotert.vcf.gz', emit: vcf
+    path 'annotated.vcf.gz', emit: vcf
 
     script:
-    // Without VEP's large database: only the synthetic gene and «ClinVar» from annot.
+    // Without VEP's large database: only the workshop gene and the "ClinVar" file from annot.
     // vep is started with the Perl from its own environment, where VEP's libraries are.
     """
     vep_bin=\$(command -v vep)
     "\$(dirname "\$vep_bin")/perl" "\$vep_bin" \\
         --input_file ${vcf} \\
-        --output_file annotert.vcf.gz \\
+        --output_file annotated.vcf.gz \\
         --format vcf \\
         --vcf \\
         --compress_output bgzip \\
         --no_stats \\
         --symbol \\
-        --fasta ${ref}/referanse.fa \\
-        --gff ${annot}/gener.gff.gz \\
+        --fasta ${ref}/reference.fa \\
+        --gff ${annot}/genes.gff.gz \\
         --custom file=${annot}/clinvar.vcf.gz,short_name=ClinVar,format=vcf,type=exact,fields=CLNSIG
     """
 
@@ -36,6 +36,6 @@ process ENSEMBL_VEP {
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} vcf_norm,vcf_fase ${vcf}
+    bash ${params.exercise} ${params.level} ${task.process} vcf_norm,vcf_phased ${vcf}
     """
 }

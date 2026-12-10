@@ -1,1 +1,1 @@
-mosdepth --no-per-base --threads 2 dekning sortert.bam
+mosdepth --no-per-base --threads 2 coverage sorted.bam

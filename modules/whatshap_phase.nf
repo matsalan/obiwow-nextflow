@@ -12,13 +12,13 @@ process WHATSHAP_PHASE {
     path ref
 
     output:
-    path 'faset.vcf.gz', emit: vcf
+    path 'phased.vcf.gz', emit: vcf
 
     script:
     """
     whatshap phase \\
-        --reference ${ref}/referanse.fa \\
-        -o faset.vcf.gz \\
+        --reference ${ref}/reference.fa \\
+        -o phased.vcf.gz \\
         ${vcf} \\
         ${bam}
     """

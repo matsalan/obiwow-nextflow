@@ -1,8 +1,8 @@
 /*
- * Made by the card kiosk from the cards on the table.
+ * Made from the cards on the table.
  *
- * Main flow:     INN → MAP → SORT → INDEX → SNV → PHASE → VEP → RANK → UT
- * Side branches: INN → ASM, INDEX → SV, INDEX → METH, INDEX → DEPTH
+ * Main flow:     IN → MAP → SORT → INDEX → SNV → PHASE → VEP → RANK → OUT
+ * Side branches: IN → ASM, INDEX → SV, INDEX → METH, INDEX → DEPTH
  */
 
 include { MINIMAP2 } from '../../modules/minimap2.nf'
@@ -19,7 +19,7 @@ include { MOSDEPTH } from '../../modules/mosdepth.nf'
 
 workflow {
     main:
-    // INN: FASTQ
+    // IN: FASTQ
     reads = channel.fromPath(params.reads, checkIfExists: true)
     // REF: Reference genome
     ref = file(params.ref, checkIfExists: true)
@@ -60,32 +60,32 @@ workflow {
     MOSDEPTH(SAMTOOLS_INDEX.out.bam_bai)
 
     publish:
-    // UT: VCF
+    // OUT: VCF
     vcf = GENMOD_SCORE.out.vcf
     // SV_VCF: Structural variants
-    strukturvarianter = SNIFFLES.out.vcf
+    structural_variants = SNIFFLES.out.vcf
     // BED: Methylation
-    metylering = MODKIT_PILEUP.out.bed
+    methylation = MODKIT_PILEUP.out.bed
     // FASTA: Genome
-    genom = HIFIASM.out.fasta
+    genome = HIFIASM.out.fasta
     // REPORT: Coverage report
-    dekning = MOSDEPTH.out.summary
+    coverage = MOSDEPTH.out.summary
 }
 
 output {
     vcf {
         path 'vcf'
     }
-    strukturvarianter {
-        path 'strukturvarianter'
+    structural_variants {
+        path 'structural_variants'
     }
-    metylering {
-        path 'metylering'
+    methylation {
+        path 'methylation'
     }
-    genom {
-        path 'genom'
+    genome {
+        path 'genome'
     }
-    dekning {
-        path 'dekning'
+    coverage {
+        path 'coverage'
     }
 }

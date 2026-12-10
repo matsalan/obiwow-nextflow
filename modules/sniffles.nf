@@ -10,15 +10,15 @@ process SNIFFLES {
     tuple path(bam), path(bai)
 
     output:
-    path 'strukturvarianter.vcf.gz', emit: vcf
+    path 'structural_variants.vcf.gz', emit: vcf
 
     script:
-    // --all-contigs: the synthetic chromosome is only 5000 bases, and Sniffles otherwise
+    // --all-contigs: the workshop chromosome is only 5000 bases, and Sniffles otherwise
     // skips chromosomes under 1 Mb.
     """
     sniffles \\
         --input ${bam} \\
-        --vcf strukturvarianter.vcf.gz \\
+        --vcf structural_variants.vcf.gz \\
         --all-contigs \\
         --threads ${task.cpus}
     """
@@ -27,6 +27,6 @@ process SNIFFLES {
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_indeksert ${bam} ${bai}
+    bash ${params.exercise} ${params.level} ${task.process} bam_indexed ${bam} ${bai}
     """
 }

@@ -1,0 +1,49 @@
+# Checks that the Codespace setup and the exercises still work: the same
+# setup script as the Codespace, then every solution through check.sh.
+# The action is pinned to a commit, and the job can only read the repository.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 1" # Monday morning: catch what breaks without a change here
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Setup and all levels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up as the Codespace does
+        run: |
+          bash .devcontainer/setup.sh
+          echo "$PWD/.devcontainer/.pixi/envs/default/bin" >> "$GITHUB_PATH"
+      - name: Nextflow is there
+        run: nextflow -version
+      - name: Every solution finds the target
+        run: |
+          for level in 1 2 3 4; do
+            ./check.sh "$level" solution
+          done
+      - name: An unsolved level says what is missing
+        run: |
+          if ./check.sh 1 > out.txt 2>&1; then
+            echo "The empty level 1 should not pass"; exit 1
+          fi
+          grep -q "No VCF file found" out.txt
+      - name: The start of your own pipeline runs in a container
+        working-directory: my-pipeline
+        run: nextflow run main.nf

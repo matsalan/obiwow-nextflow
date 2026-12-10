@@ -1,5 +1,5 @@
 sniffles \
-    --input sortert.bam \
-    --vcf strukturvarianter.vcf.gz \
+    --input sorted.bam \
+    --vcf structural_variants.vcf.gz \
     --all-contigs \
     --threads 2

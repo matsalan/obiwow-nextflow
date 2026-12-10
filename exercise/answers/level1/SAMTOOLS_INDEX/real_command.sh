@@ -1,1 +1,1 @@
-samtools index sortert.bam
+samtools index sorted.bam

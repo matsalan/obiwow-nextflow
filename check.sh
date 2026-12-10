@@ -8,15 +8,15 @@ cd "$(dirname "$0")"
 level="${1:-1}"
 dir="level${level}"
 [[ "${2:-}" == solution ]] && dir="solutions/level${level}"
-reads=data/prove.fastq.gz
-[[ "$level" == 4 ]] && reads=data/langlesing/prove.fastq.gz
+reads=data/sample.fastq.gz
+[[ "$level" == 4 ]] && reads=data/long_reads/sample.fastq.gz
 [[ -f "$reads" ]] || python3 ../data/lag_testdata.py data --uten-verktoy >/dev/null
-mkdir -p data/annotering  # git keeps no empty folders
+mkdir -p data/annotation  # git keeps no empty folders
 
 rm -rf "${dir}/results"
 NXF_OFFLINE=true nextflow -log "${dir}/.nextflow.log" run "${dir}/main.nf" -stub \
-  -profile lokal -work-dir "${dir}/work" -output-dir "${dir}/results" \
-  --reads "$reads" --ref data/referanse --targets data/panel.bed --annot data/annotering \
+  -profile local -work-dir "${dir}/work" -output-dir "${dir}/results" \
+  --reads "$reads" --ref data/reference --targets data/panel.bed --annot data/annotation \
   --exercise "$PWD/exercise/exercise.sh" --level "$level"
 echo
 python3 check_result.py "${dir}/results" "$level"

@@ -11,19 +11,19 @@ process MINIMAP2 {
     path ref
 
     output:
-    path 'justert.sam', emit: sam
+    path 'aligned.sam', emit: sam
 
     script:
     // map-ont: the settings for long nanopore reads. -y keeps the methylation tags
-    // (MM/ML) from the FASTQ file. ref is the folder with referanse.fa.
+    // (MM/ML) from the FASTQ file. ref is the folder with reference.fa.
     """
     minimap2 \\
         -y \\
         -ax map-ont \\
-        -R '@RG\\tID:prove\\tSM:prove' \\
+        -R '@RG\\tID:sample\\tSM:sample' \\
         -t ${task.cpus} \\
-        -o justert.sam \\
-        ${ref}/referanse.fa \\
+        -o aligned.sam \\
+        ${ref}/reference.fa \\
         ${reads}
     """
 

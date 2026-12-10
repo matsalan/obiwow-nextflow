@@ -1,5 +1,5 @@
 gatk HaplotypeCaller \
-    --reference referanse/referanse.fa \
-    --input sortert.bam \
+    --reference reference/reference.fa \
+    --input sorted.bam \
     --intervals panel.bed \
-    --output varianter.vcf.gz
+    --output variants.vcf.gz

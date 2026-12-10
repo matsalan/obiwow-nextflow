@@ -16,15 +16,15 @@ From [nf-core/test-datasets](https://github.com/nf-core/test-datasets)
 
 A real piece of the human genome, GRCh38 chr21:30,000,001-30,150,000 (150 kb), from
 nf-core/test-datasets (`data/genomics/homo_sapiens/genome/chr21/`, MIT).
-We planted the variants below and simulated reads from two chromosome copies,
-so the reads come from no real person. Made by `data/lag_lekedata.py` in the repository.
+We added the variants below and simulated reads from two chromosome copies,
+so the reads come from no real person.
 
 | File | Contents |
 |---|---|
 | `chr21_region.fasta` | The reference: the region as it is in GRCh38 (contig `chr21_region`) |
 | `chr21_long.fastq.gz` | Nanopore-like long reads, 3-15 kb, about 4 % errors, 20x |
 | `chr21_short_1.fastq.gz`, `chr21_short_2.fastq.gz` | Illumina-like paired reads, 2 x 150 bp, 20x |
-| `chr21_truth.vcf` | The answer: what we planted |
+| `chr21_truth.vcf` | The answer: the variants we added |
 
 What is hidden in the reads (positions on `chr21_region`):
 

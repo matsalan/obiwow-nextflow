@@ -1,4 +1,4 @@
-"""Did the run find what we planted? Used by check.sh.
+"""Did the run find the target variant? Used by check.sh.
 
 python3 check_result.py level1/results 1
 """
@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 LEVELS = {1: "The order", 2: "The data types", 3: "Rare disease", 4: "Long reads"}
-DATA = {4: "data/langlesing"}
+DATA = {4: "data/long_reads"}
 SLACK = 10  # a deletion's ends may be called a few bases off
 
 
@@ -34,18 +34,18 @@ def read_vcf(path):
 def matches(v, hit):
     if hit.get("type") == "DEL":
         return (
-            v["chrom"] == hit["kromosom"]
-            and abs(v["pos"] - hit["posisjon"]) <= SLACK
+            v["chrom"] == hit["chrom"]
+            and abs(v["pos"] - hit["pos"]) <= SLACK
             and v["svlen"] is not None
-            and abs(v["svlen"] - hit["lengde"]) <= SLACK
+            and abs(v["svlen"] - hit["length"]) <= SLACK
         )
-    return (v["chrom"], v["pos"], v["ref"], v["alt"]) == (hit["kromosom"], hit["posisjon"], hit["ref"], hit["alt"])
+    return (v["chrom"], v["pos"], v["ref"], v["alt"]) == (hit["chrom"], hit["pos"], hit["ref"], hit["alt"])
 
 
 def name(hit):
     if hit.get("type") == "DEL":
-        return f"the {hit['lengde']}-base deletion"
-    return f"{hit['ref']}>{hit['alt']} at {hit['posisjon']}"
+        return f"the {hit['length']}-base deletion"
+    return f"{hit['ref']}>{hit['alt']} at {hit['pos']}"
 
 
 def main():
@@ -56,8 +56,8 @@ def main():
         return 1
     others = sorted(p for p in results.glob("*/*.vcf.gz") if p.parent.name != "vcf")
     variants = [v for path in [vcfs[0], *others] for v in read_vcf(path)]
-    truth = json.loads((Path(DATA.get(level, "data")) / "fasit.json").read_text(encoding="utf-8"))
-    hits = truth.get("treff", [truth])
+    truth = json.loads((Path(DATA.get(level, "data")) / "truth.json").read_text(encoding="utf-8"))
+    hits = truth.get("hits", [truth])
     found = [hit for hit in hits if any(matches(v, hit) for v in variants)]
 
     if len(found) == len(hits):
@@ -65,7 +65,7 @@ def main():
             print(f"You found both hits: {name(hits[0])} and {name(hits[1])}, one on each chromosome!")
         else:
             hit = hits[0]
-            print(f"You found the target variant: {hit['kromosom']}:{hit['posisjon']} {hit['ref']}>{hit['alt']}!")
+            print(f"You found the target variant: {hit['chrom']}:{hit['pos']} {hit['ref']}>{hit['alt']}!")
         if level + 1 in LEVELS:
             print(
                 f"Compare your code with solutions/level{level}/main.nf, and go on to "

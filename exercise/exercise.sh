@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Øvelsesversjonen av verktøyene, for Codespace-et (nextflow run -stub).
+# The exercise version of the tools, for the Codespace (nextflow run -stub).
 #
-# Hver modul i nextflow/modules/ har en stub-blokk som kaller dette skriptet i
-# stedet for det ekte verktøyet. Skriptet sjekker at inndataene er av typen
-# prosessen trenger, og gir så det ferdige svaret fra en ekte kjøring
-# (answers/, laget med scripts/lag_svar.py). Da trengs bare
-# Nextflow og Java i Codespace-et, og feil rekkefølge gir en tydelig melding.
+# Every module in modules/ has a stub block that calls this script instead of
+# the real tool. The script checks that the inputs are of the type the process
+# needs, and then gives the ready-made answer from a real run (answers/). So
+# the Codespace only needs Nextflow and Java, and a wrong order gives a clear
+# message.
 #
 #   exercise.sh LEVEL PROCESS EXPECTED[,EXPECTED] FILE [INDEX]
 set -euo pipefail
@@ -13,42 +13,42 @@ set -euo pipefail
 level="$1" process="$2" wanted="$3" file="$4" index="${5:-}"
 answers="$(cd "$(dirname "$0")" && pwd)/answers/level${level}/${process}"
 
-# Datatypen til en fil, ut fra navnet modulene gir den.
+# The data type of a file, from the name the modules give it.
 type_of() {
   case "$(basename "$1")" in
     *.fastq.gz) echo fastq ;;
     *.sam) echo sam ;;
-    *.bam) if [[ "$2" == *.bai ]]; then echo bam_indeksert; elif [[ "$1" == *merket.bam ]]; then echo bam_merket; else echo bam_sortert; fi ;;
-    varianter.vcf.gz | smaa_varianter.vcf.gz) echo vcf ;;
-    normalisert.vcf.gz) echo vcf_norm ;;
-    faset.vcf.gz) echo vcf_fase ;;
-    annotert.vcf.gz) echo vcf_annotert ;;
-    rangert.vcf.gz) echo vcf_rangert ;;
-    strukturvarianter.vcf.gz) echo vcf_sv ;;
-    metylering.bed) echo metylering ;;
-    genom.fa) echo genom ;;
-    *.summary.txt) echo dekning ;;
-    *) echo ukjent ;;
+    *.bam) if [[ "$2" == *.bai ]]; then echo bam_indexed; elif [[ "$1" == *marked.bam ]]; then echo bam_marked; else echo bam_sorted; fi ;;
+    variants.vcf.gz | small_variants.vcf.gz) echo vcf ;;
+    normalised.vcf.gz) echo vcf_norm ;;
+    phased.vcf.gz) echo vcf_phased ;;
+    annotated.vcf.gz) echo vcf_annotated ;;
+    ranked.vcf.gz) echo vcf_ranked ;;
+    structural_variants.vcf.gz) echo vcf_sv ;;
+    methylation.bed) echo methylation ;;
+    genome.fa) echo genome ;;
+    *.summary.txt) echo coverage ;;
+    *) echo unknown ;;
   esac
 }
 
-# Navnene på typene, som på baksiden av kortene.
+# The names of the types, as on the backs of the cards.
 name_of() {
   case "$1" in
     fastq) echo "FASTQ (reads)" ;;
     sam) echo "SAM (unsorted)" ;;
-    bam_sortert) echo "BAM (sorted)" ;;
-    bam_merket) echo "BAM (duplicates marked)" ;;
-    bam_indeksert) echo "BAM - index" ;;
+    bam_sorted) echo "BAM (sorted)" ;;
+    bam_marked) echo "BAM (duplicates marked)" ;;
+    bam_indexed) echo "BAM - index" ;;
     vcf) echo "VCF (variants)" ;;
     vcf_norm) echo "VCF (normalised)" ;;
-    vcf_fase) echo "VCF (phased)" ;;
-    vcf_annotert) echo "VCF (annotated)" ;;
-    vcf_rangert) echo "VCF (ranked)" ;;
+    vcf_phased) echo "VCF (phased)" ;;
+    vcf_annotated) echo "VCF (annotated)" ;;
+    vcf_ranked) echo "VCF (ranked)" ;;
     vcf_sv) echo "VCF (structural variants)" ;;
-    metylering) echo "Methylation (bedMethyl)" ;;
-    genom) echo "Genome (assembled)" ;;
-    dekning) echo "Coverage report" ;;
+    methylation) echo "Methylation (bedMethyl)" ;;
+    genome) echo "Genome (assembled)" ;;
+    coverage) echo "Coverage report" ;;
     *) echo "an unknown file" ;;
   esac
 }
@@ -67,7 +67,7 @@ if [[ ! -d "$answers" ]]; then
   exit 1
 fi
 
-# Ferdige svar inn i arbeidsmappa. Filer som finnes fra før (inndata) røres ikke.
+# Copy the ready-made answers into the work folder. Files already there (the inputs) are left alone.
 for answer in "$answers"/*; do
   [[ -e "$(basename "$answer")" ]] || cp "$answer" .
 done

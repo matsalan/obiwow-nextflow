@@ -11,15 +11,15 @@ process MODKIT_PILEUP {
     path ref
 
     output:
-    path 'metylering.bed', emit: bed
+    path 'methylation.bed', emit: bed
 
     script:
     // 5mC in CpG, with both DNA strands combined.
     """
     modkit pileup \\
         ${bam} \\
-        metylering.bed \\
-        --reference ${ref}/referanse.fa \\
+        methylation.bed \\
+        --reference ${ref}/reference.fa \\
         --modified-bases 5mC \\
         --cpg \\
         --combine-strands \\
@@ -30,6 +30,6 @@ process MODKIT_PILEUP {
     // The exercise in the Codespace (nextflow run -stub): checks that the inputs are the right
     // type, and gives the ready-made answer from a real run instead of running the tool.
     """
-    bash ${params.exercise} ${params.level} ${task.process} bam_indeksert ${bam} ${bai}
+    bash ${params.exercise} ${params.level} ${task.process} bam_indexed ${bam} ${bai}
     """
 }

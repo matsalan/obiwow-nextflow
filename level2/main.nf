@@ -14,14 +14,14 @@ workflow {
 
     publish:
     vcf = channel.empty()
-    rapporter = channel.empty()
+    reports = channel.empty()
 }
 
 output {
     vcf {
         path 'vcf'
     }
-    rapporter {
-        path 'rapporter'
+    reports {
+        path 'reports'
     }
 }

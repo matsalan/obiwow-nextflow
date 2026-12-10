@@ -1,7 +1,7 @@
 /*
- * Made by the card kiosk from the cards on the table.
+ * Made from the cards on the table.
  *
- * Main flow:     INN → QC → ALIGN → SORT → INDEX → CALL → UT
+ * Main flow:     IN → QC → ALIGN → SORT → INDEX → CALL → OUT
  */
 
 include { FASTP } from '../../modules/fastp.nf'
@@ -12,7 +12,7 @@ include { GATK_HAPLOTYPECALLER } from '../../modules/gatk_haplotypecaller.nf'
 
 workflow {
     main:
-    // INN: FASTQ
+    // IN: FASTQ
     reads = channel.fromPath(params.reads, checkIfExists: true)
     // REF: Reference genome
     ref = file(params.ref, checkIfExists: true)
@@ -35,16 +35,16 @@ workflow {
     GATK_HAPLOTYPECALLER(SAMTOOLS_INDEX.out.bam_bai, ref, targets)
 
     publish:
-    // UT: VCF
+    // OUT: VCF
     vcf = GATK_HAPLOTYPECALLER.out.vcf
-    rapporter = FASTP.out.html
+    reports = FASTP.out.html
 }
 
 output {
     vcf {
         path 'vcf'
     }
-    rapporter {
-        path 'rapporter'
+    reports {
+        path 'reports'
     }
 }

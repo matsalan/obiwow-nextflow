@@ -1,7 +1,7 @@
 /*
- * Made by the card kiosk from the cards on the table.
+ * Made from the cards on the table.
  *
- * Main flow:     INN → ALIGN → SORT → INDEX → CALL → UT
+ * Main flow:     IN → ALIGN → SORT → INDEX → CALL → OUT
  */
 
 include { BWA_MEM } from '../../modules/bwa_mem.nf'
@@ -11,7 +11,7 @@ include { GATK_HAPLOTYPECALLER } from '../../modules/gatk_haplotypecaller.nf'
 
 workflow {
     main:
-    // INN: FASTQ
+    // IN: FASTQ
     reads = channel.fromPath(params.reads, checkIfExists: true)
     ref = file(params.ref, checkIfExists: true)
     targets = file(params.targets, checkIfExists: true)
@@ -29,7 +29,7 @@ workflow {
     GATK_HAPLOTYPECALLER(SAMTOOLS_INDEX.out.bam_bai, ref, targets)
 
     publish:
-    // UT: VCF
+    // OUT: VCF
     vcf = GATK_HAPLOTYPECALLER.out.vcf
 }
 
