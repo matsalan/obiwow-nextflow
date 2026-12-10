@@ -32,7 +32,7 @@ type_of() {
   esac
 }
 
-# The names of the types, as on the backs of the cards.
+# The names of the types, as the messages show them.
 name_of() {
   case "$1" in
     fastq) echo "FASTQ (reads)" ;;

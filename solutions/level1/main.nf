@@ -1,5 +1,5 @@
 /*
- * Made from the cards on the table.
+ * One solution for level 1.
  *
  * Main flow:     IN → ALIGN → SORT → INDEX → CALL → OUT
  */

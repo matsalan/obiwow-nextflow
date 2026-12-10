@@ -1,5 +1,5 @@
 /*
- * Made from the cards on the table.
+ * One solution for level 3.
  *
  * Main flow:     IN → QC → ALIGN → SORT → MARKDUP → INDEX → CALL → NORM → VEP → RANK → OUT
  */

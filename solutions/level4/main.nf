@@ -1,5 +1,5 @@
 /*
- * Made from the cards on the table.
+ * One solution for level 4.
  *
  * Main flow:     IN → MAP → SORT → INDEX → SNV → PHASE → VEP → RANK → OUT
  * Side branches: IN → ASM, INDEX → SV, INDEX → METH, INDEX → DEPTH
