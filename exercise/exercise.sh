@@ -39,7 +39,7 @@ name_of() {
     sam) echo "SAM (unsorted)" ;;
     bam_sortert) echo "BAM (sorted)" ;;
     bam_merket) echo "BAM (duplicates marked)" ;;
-    bam_indeksert) echo "BAM + index" ;;
+    bam_indeksert) echo "BAM - index" ;;
     vcf) echo "VCF (variants)" ;;
     vcf_norm) echo "VCF (normalised)" ;;
     vcf_fase) echo "VCF (phased)" ;;
