@@ -1,6 +1,6 @@
 /**
  * CALL: Variant calling (GATK HaplotypeCaller). Finds the positions in the gene panel where the sample differs from the reference.
- * - **In:** `bam_bai`: BAM + index; `ref`: the reference; `targets`: the gene panel
+ * - **In:** `bam_bai`: BAM - index; `ref`: the reference; `targets`: the gene panel
  * - **Out:** `.out.vcf`: VCF (variants)
  */
 process GATK_HAPLOTYPECALLER {

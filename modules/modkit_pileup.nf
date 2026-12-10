@@ -1,6 +1,6 @@
 /**
  * METH: Methylation (modkit). Reads where the DNA has methyl groups, which switch genes on and off. Long reads carry them.
- * - **In:** `bam_bai`: BAM + index; `ref`: the reference
+ * - **In:** `bam_bai`: BAM - index; `ref`: the reference
  * - **Out:** `.out.bed`: Methylation (bedMethyl)
  */
 process MODKIT_PILEUP {

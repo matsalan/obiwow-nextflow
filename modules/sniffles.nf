@@ -1,6 +1,6 @@
 /**
  * SV: Structural variants (Sniffles). Finds large changes: pieces of DNA that are missing, flipped or inserted.
- * - **In:** `bam_bai`: BAM + index
+ * - **In:** `bam_bai`: BAM - index
  * - **Out:** `.out.vcf`: VCF (structural variants)
  */
 process SNIFFLES {

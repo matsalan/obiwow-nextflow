@@ -1,6 +1,6 @@
 /**
  * PHASE: Phasing (WhatsHap). Finds which variants sit on the same chromosome, by seeing which ones appear in the same long reads.
- * - **In:** `vcf`: VCF (variants); `bam_bai`: BAM + index from INDEX, earlier in the flow; `ref`: the reference
+ * - **In:** `vcf`: VCF (variants); `bam_bai`: BAM - index from INDEX, earlier in the flow; `ref`: the reference
  * - **Out:** `.out.vcf`: VCF (phased)
  */
 process WHATSHAP_PHASE {

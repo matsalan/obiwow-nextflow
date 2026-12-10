@@ -9,12 +9,20 @@
     "memory": "4gb"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand",
+  "remoteEnv": {
+    "PATH": "${containerWorkspaceFolder}/.devcontainer/.pixi/envs/default/bin:${containerEnv:PATH}"
+  },
   "customizations": {
     "codespaces": {
-      "openFiles": ["README.md"]
+      "openFiles": [
+        "README.md"
+      ]
     },
     "vscode": {
-      "extensions": ["nextflow.nextflow"]
+      "extensions": [
+        "nextflow.nextflow"
+      ]
     }
   }
 }

@@ -1,7 +1,7 @@
 /**
  * INDEX: Indexing (samtools index). Makes an index, so tools can jump straight to a region.
  * - **In:** `bam`: BAM (sorted) or BAM (duplicates marked)
- * - **Out:** `.out.bam_bai`: BAM + index
+ * - **Out:** `.out.bam_bai`: BAM - index
  */
 process SAMTOOLS_INDEX {
     tag "${bam.simpleName}"

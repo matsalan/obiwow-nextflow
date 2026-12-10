@@ -1,7 +1,5 @@
 .devcontainer/.pixi/
-.nextflow/
-.nextflow.log*
-work/
-results/
-*/work/
-*/results/
+**/.nextflow/
+**/.nextflow.log*
+**/work/
+**/results/

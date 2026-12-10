@@ -1,6 +1,6 @@
 /**
  * SNV: Small variants (Clair3). A neural network finds single bases and small pieces that have changed.
- * - **In:** `bam_bai`: BAM + index; `ref`: the reference
+ * - **In:** `bam_bai`: BAM - index; `ref`: the reference
  * - **Out:** `.out.vcf`: VCF (variants)
  */
 process CLAIR3 {

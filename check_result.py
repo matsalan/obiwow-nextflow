@@ -68,7 +68,7 @@ def main():
             print(f"You found the target variant: {hit['kromosom']}:{hit['posisjon']} {hit['ref']}>{hit['alt']}!")
         if level + 1 in LEVELS:
             print(
-                f"Compare your code with the main.nf the kiosk made from the cards, and go on to "
+                f"Compare your code with solutions/level{level}/main.nf, and go on to "
                 f"level {level + 1}, «{LEVELS[level + 1]}»."
             )
         return 0

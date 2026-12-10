@@ -1,6 +1,6 @@
 /**
  * DEPTH: Coverage (mosdepth). Counts how many reads cover each part of the genome.
- * - **In:** `bam_bai`: BAM + index
+ * - **In:** `bam_bai`: BAM - index
  * - **Out:** `.out.summary`: Coverage report
  */
 process MOSDEPTH {
