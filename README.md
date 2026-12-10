@@ -113,3 +113,7 @@ The test data is made for the exercises and comes from no real person.
 - [Nextflow training](https://training.nextflow.io)
 - [nf-core modules](https://nf-co.re/modules), ready-made processes for most tools
 - [BioContainers](https://biocontainers.pro), containers for bioinformatics tools
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it.
